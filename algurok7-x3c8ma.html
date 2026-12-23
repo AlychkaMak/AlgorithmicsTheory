@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Метод двух указателей — как подобрать два клипа на минуту — InkCode</title><style>:root{--bg:#fff;--fg:#202124;--muted:#65676d;--line:#e7e8eb;--accent:#183b70;--soft:#eaf0fa;--code:#f5f6f8;--nav:#102746}html[data-theme=dark]{color-scheme:dark;--bg:#101a2b;--fg:#e5edf8;--muted:#a9bbd1;--line:#30435e;--accent:#a8c9ff;--soft:#213858;--code:#192941;--nav:#0b1c34}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.side{position:fixed;inset:0 auto 0 0;width:245px;background:var(--nav);color:#fff;padding:28px 18px}.side a{display:block;color:#d5e2f4;text-decoration:none;padding:7px 9px;font-size:13px}.side a:hover{background:#25466e}.brand{font-size:22px;font-weight:750;margin-bottom:24px}.brand small{display:block;font-size:10px;letter-spacing:.13em;color:#a9bdd8}.theme{margin-top:24px;background:#193657;color:#fff;border:1px solid #476184;border-radius:6px;padding:7px 12px}.hero,main,footer{margin-left:245px;max-width:920px;padding-left:36px;padding-right:36px}.hero{padding-top:40px;padding-bottom:25px}.tag{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700}h1{font-size:clamp(27px,3.5vw,38px);line-height:1.2;letter-spacing:-.04em}section{border-top:1px solid var(--line);padding:24px 0}h2{font-size:22px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 8px}.muted{color:var(--muted)}.definition,.note,.question{padding:10px 14px;margin:14px 0;background:var(--soft);border-left:3px solid var(--accent)}.question{background:var(--code);border-color:#b48b37}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:var(--code);padding:2px 5px;border:1px solid var(--line);border-radius:4px}.code{background:var(--code);border:1px solid var(--line);border-radius:8px;margin:12px 0;overflow:auto}pre{padding:14px;margin:0;line-height:1.6;white-space:pre;overflow:auto}.copy{float:right;margin:5px 8px;padding:4px 9px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:5px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}li{margin:5px 0}.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 9px;font-size:12px;color:var(--muted);margin:2px}footer{padding-top:22px;padding-bottom:35px;color:var(--muted);font-size:12px}@media(max-width:760px){.side{position:sticky;top:0;width:100%;padding:10px 14px}.brand{font-size:18px;margin:0}.brand small{display:inline;margin-left:6px}.side nav{display:flex;overflow:auto}.side a{white-space:nowrap;padding:5px}.theme{position:absolute;right:12px;top:7px;margin:0}.hero,main,footer{margin-left:0;padding-left:18px;padding-right:18px}.hero{padding-top:25px}}</style></head><body><aside class="side"><div class="brand">InkCode<small>АЛГОРИТМИКА · ТЕОРИЯ</small></div><nav><a href="#goal">Сегодня</a><a href="#example">Пример</a><a href="#logic">Почему работает</a><a href="#code">Пишем код</a><a href="#function">Функция</a><a href="#unsorted">Без сортировки</a><a href="#uses">Где применять</a></nav><button class="theme" id="theme">◐ Тема</button></aside><header class="hero"><div class="tag">АЛГОРИТМИКА / 07</div><h1>Метод двух указателей — как подобрать два клипа на минуту</h1><p class="muted">Найдём пару чисел в отсортированном списке, не перебирая все комбинации.</p></header><main>
+<section id="goal"><h2>Что сегодня делаем</h2><p>Есть список длительностей клипов. Нужно подобрать два разных клипа, которые вместе длятся ровно минуту. Если точной пары нет, найдём пару, максимально близкую к минуте, не превышая её.</p><p><span class="pill">90 минут</span><span class="pill">Python</span><span class="pill">Списки</span><span class="pill">Сортировка</span><span class="pill">Два указателя</span></p><div class="definition">Метод двух указателей — поиск пары в упорядоченном списке с помощью индекса слева и индекса справа.</div></section>
+<section id="example"><h2>Сначала решим вручную</h2><div class="code"><button class="copy">Копировать</button><pre>clips = [8, 14, 19, 26, 34, 43, 57]
+target = 60</pre></div><p>Начинаем с самого короткого и самого длинного клипа.</p><table><tr><th>Пара</th><th>Сумма</th><th>Действие</th></tr><tr><td>8 + 57</td><td>65</td><td>Много — сдвигаем правый.</td></tr><tr><td>8 + 43</td><td>51</td><td>Мало — сдвигаем левый.</td></tr><tr><td>14 + 43</td><td>57</td><td>Мало — сдвигаем левый.</td></tr><tr><td>19 + 43</td><td>62</td><td>Много — сдвигаем правый.</td></tr><tr><td>19 + 34</td><td>53</td><td>Мало — сдвигаем левый.</td></tr><tr><td>26 + 34</td><td>60</td><td>Нашли!</td></tr></table><div class="note">Ответ: клипы 26 и 34 секунды. Проверили 6 пар вместо всех 21.</div></section>
+<section id="logic"><h2>Почему указатели можно двигать?</h2><ul><li>Сумма больше 60 — правое число слишком большое. Двигаем <code>right</code> влево.</li><li>Сумма меньше 60 — левое число слишком маленькое. Двигаем <code>left</code> вправо.</li><li>Сумма равна 60 — пара найдена.</li></ul><div class="definition">Мало — двигай левый. Много — двигай правый. Равно — готово.</div><p>Для 1000 отсортированных клипов полный перебор может проверить 499 500 пар. Два указателя — не больше 999 сравнений.</p><div class="question">Почему этот приём нельзя без изменений использовать на неотсортированном списке?</div></section>
+<section id="code"><h2>Пишем алгоритм</h2><h3>Шаг 1. Ставим указатели по краям</h3><div class="code"><button class="copy">Копировать</button><pre>clips = [8, 14, 19, 26, 34, 43, 57]
+left = 0
+right = len(clips) - 1
+print(clips[left], clips[right])  # 8 57</pre></div><h3>Шаг 2. Делаем ход</h3><div class="code"><button class="copy">Копировать</button><pre>right -= 1
+print(clips[left], clips[right])  # 8 43</pre></div><p>Сумма 8 + 57 была больше цели, поэтому убрали правое число.</p><h3>Шаг 3. Повторяем в цикле</h3><div class="code"><button class="copy">Копировать</button><pre>clips = [8, 14, 19, 26, 34, 43, 57]
+target = 60
+left = 0
+right = len(clips) - 1
+
+while left &lt; right:
+    total = clips[left] + clips[right]
+    print(clips[left], "+", clips[right], "=", total)
+
+    if total &lt; target:
+        left += 1
+    elif total &gt; target:
+        right -= 1
+    else:
+        break</pre></div><p>Цикл идёт, пока <code>left &lt; right</code>. Когда указатели встретились, остался один клип — соединить его с самим собой нельзя.</p></section>
+<section id="function"><h2>Оформляем в функцию</h2><div class="code"><button class="copy">Копировать</button><pre>def find_pair(clips, target):
+    left = 0
+    right = len(clips) - 1
+
+    while left &lt; right:
+        total = clips[left] + clips[right]
+
+        if total == target:
+            return clips[left], clips[right]
+        if total &lt; target:
+            left += 1
+        else:
+            right -= 1
+
+    return None
+
+print(find_pair([8, 14, 19, 26, 34, 43, 57], 60))
+print(find_pair([10, 20, 30, 48], 60))</pre></div><p>Первый вызов вернёт <code>(26, 34)</code>, второй — <code>None</code>. <code>return None</code> стоит после цикла: сначала нужно проверить все пары, которые ещё могут подойти.</p></section>
+<section id="unsorted"><h2>А если список не отсортирован?</h2><p>Сначала отсортируем копию списка.</p><div class="code"><button class="copy">Копировать</button><pre>def choose_clips(clips, target):
+    ordered = sorted(clips)
+    return find_pair(ordered, target)
+
+print(choose_clips([26, 34, 8], 60))  # (26, 34)</pre></div><p><code>sorted()</code> создаёт новый список и не меняет исходный. Сортировка тоже требует времени — оценка в 999 сравнений относится к уже отсортированному списку.</p><div class="question">Если нужны именно соседние элементы исходного списка, можно ли сначала сортировать его?</div></section>
+<section id="uses"><h2>Где ещё применять?</h2><ul><li>подобрать два товара на заданную сумму;</li><li>проверить, помещается ли пара файлов на флешку;</li><li>посадить людей в лодки с ограничением по весу;</li><li>найти пару чисел с заданной суммой.</li></ul><div class="question">Для списка <code>[4, 6, 9, 15]</code> и цели 15: что сделаем после сравнения 4 + 15? Почему?</div></section></main><footer>InkCode · Алгоритмика · Занятие 7</footer><script>document.getElementById('theme').onclick=()=>{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'};document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.innerText);b.textContent='Скопировано ✓'}catch(e){b.textContent='Ошибка'}setTimeout(()=>b.textContent='Копировать',1200)});</script></body></html>
